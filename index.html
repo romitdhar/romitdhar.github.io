@@ -337,9 +337,7 @@
 
     <!-- Card 3: TE Connectivity -->
     <a class="project-card" href="#te">
-      <div class="card-thumb">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="8" y="8" width="10" height="24" rx="2" fill="#e2e6ee"/><rect x="22" y="14" width="10" height="18" rx="2" fill="#c7d0e0"/><rect x="14" y="20" width="6" height="4" rx="1" fill="#2563eb" opacity=".4"/></svg>
-      </div>
+      <div class="card-thumb"><img src="te-stress-strain.jpg" alt="True stress versus true strain curve" loading="lazy" style="object-fit:contain;background:#fff"></div>
       <div class="card-body">
         <div class="card-org">TE Connectivity · Bangalore</div>
         <div class="card-title">FEA-Driven Design Validation for OEM Connector Assemblies</div>
@@ -538,19 +536,18 @@
         <figcaption>3D-printed microfluidic device with a serpentine channel</figcaption>
       </figure>
     </div>
-    <p>Microfluidic devices are usually made with cleanroom or soft-lithography processes that are slow to iterate. I am developing a fabrication workflow that produces microfluidic devices on a desktop FDM printer, so a new channel design can go from CAD to a testable part quickly.</p>
+    <p>I am developing a microfluidic device fabrication workflow on an FDM printer (Bambu Lab X1 Carbon), aimed at repeatable channel geometry and dimensional accuracy.</p>
     <ul>
       <li>Iterating on prototype designs to improve channel geometry</li>
       <li>Optimizing print process parameters for repeatable channel geometry and dimensional accuracy</li>
-      <li>Using the same printed-device approach as a platform for the lab's electric-field and materials experiments</li>
     </ul>
 
     <h2>3D-Printable Dental Resin Composites</h2>
     <p>In parallel, I am characterizing 3D-printable dental resin composites across curing behavior, mechanical performance and filler-matrix interactions, to advance additive manufacturing for dental applications.</p>
     <ul>
-      <li><strong>Curing behavior:</strong> how the resin cures under light exposure and how that affects the printed part</li>
-      <li><strong>Mechanical performance:</strong> how formulation changes show up in strength and stiffness</li>
-      <li><strong>Filler-matrix interactions:</strong> how added fillers interact with the resin matrix</li>
+      <li><strong>Curing behavior</strong> of the printable resin composites</li>
+      <li><strong>Mechanical performance</strong> of the printed parts</li>
+      <li><strong>Filler-matrix interactions</strong> between the added fillers and the resin matrix</li>
     </ul>
 
     <p class="status-note">Both projects are ongoing and results are not yet public. I am happy to discuss methods and progress in conversation.</p>
@@ -565,7 +562,7 @@
     <h1>FEA-Driven Design Validation for OEM Electrical Connector Assemblies</h1>
     <p class="lead">Applying finite element analysis to validate connector designs under mechanical and thermal loading during new product introduction, reducing design iteration cycles.</p>
   </div>
-  <!-- NOTE: do NOT publish TE internal slides (they are marked Confidential & Proprietary). Use only your own non-confidential screenshots or numbers.
+  <!-- NOTE: the stress-strain image has no TE logo or confidentiality notice; still confirm it is OK to show. Do NOT publish TE internal slides (they are marked Confidential & Proprietary). Use only your own non-confidential screenshots or numbers.
        TODO (strongly recommended): add 1 or 2 concrete, non-confidential numbers or images here
        (e.g. mesh convergence result, max stress vs allowable, safety factor, temperature rise, a stress contour image)
        after checking what TE allows you to share. -->
@@ -590,10 +587,16 @@
     </ul>
     <p>Simulation results were compared against design specifications and fed back to the design team before physical builds were ordered. In cases where the model predicted failure modes, the geometry was revised in the CAD model and re-simulated without cutting a prototype.</p>
 
+    <div class="img-full">
+      <figure>
+        <img src="te-stress-strain.jpg" alt="True stress versus true strain curve, stress in MPa" loading="lazy">
+        <figcaption>True stress vs. true strain curve (stress in MPa)</figcaption>
+      </figure>
+    </div>
+
     <h2>Results</h2>
     <div class="results-grid">
       <div class="result-card"><div class="result-num">25%</div><div class="result-label">reduction in analysis cycle time using parameterized ANSYS models, supporting NPI workflows</div></div>
-      <div class="result-card"><div class="result-num">3</div><div class="result-label">analysis types per assembly: structural, thermal and fatigue / failure-mode checks</div></div>
     </div>
 
     <h2>What I Learned</h2>
