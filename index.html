@@ -114,18 +114,13 @@
     font-size: .8rem; font-weight: 500; padding: .3rem .75rem; border-radius: 6px;
     background: var(--bg1); color: var(--text); border: 1px solid var(--border);
   }
-  .hero .chips { margin-top: 2.75rem; }
+  .hero .chips { margin-top: 2.75rem; max-width: 640px; }
   .hero { position: relative; overflow: hidden; padding: 7rem 0 5rem; background: radial-gradient(800px 520px at 82% 45%, rgba(90,155,255,.09), transparent 70%); }
   .hero > .wrap { position: relative; z-index: 1; }
-  .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 72%); mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 72%); }
-  .hero-art .ln { fill: none; stroke: #7fb0ff; stroke-opacity: .30; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.4s ease-out both; }
-  .hero-art .ln.faint { stroke-opacity: .16; }
-  .hero-art .ln.cl { stroke-opacity: .22; stroke-width: 1.2; }
-  .hero-art .datum text { fill: #7fb0ff; fill-opacity: .4; font: 600 15px ui-monospace, Menlo, Consolas, monospace; }
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .hero-art .ln { animation: none; } }
-  @media (max-width: 700px) { .hero-art { opacity: .5; -webkit-mask-image: none; mask-image: none; } .hero { padding: 4.5rem 0 3.5rem; } }
+  .hero-photo { position: absolute; right: 1%; bottom: 0; width: min(42vw, 600px); height: auto; z-index: 0; pointer-events: none; opacity: .92;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
+  @media (max-width: 1100px) { .hero-photo { width: 52vw; opacity: .55; } }
+  @media (max-width: 800px) { .hero-photo { display: none; } .hero { padding: 4.5rem 0 3.5rem; } }
 
 
 
@@ -348,12 +343,7 @@
 
 <!-- ═══════════════ HOME / HERO ═══════════════ -->
 <section id="home" class="hero">
- <svg class="hero-art" viewBox="0 0 1600 740" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-<circle class="ln" cx="1260" cy="370" r="330" pathLength="1"/><circle class="ln" cx="1260" cy="370" r="305" pathLength="1"/><circle class="ln faint" cx="1260" cy="370" r="215" pathLength="1"/><circle class="ln" cx="1260" cy="370" r="140" pathLength="1"/><circle class="ln" cx="1260" cy="370" r="100" pathLength="1"/><circle class="ln" cx="1467.7" cy="425.6" r="26" pathLength="1"/><circle class="ln" cx="1315.6" cy="577.7" r="26" pathLength="1"/><circle class="ln" cx="1108.0" cy="522.0" r="26" pathLength="1"/><circle class="ln" cx="1052.3" cy="314.4" r="26" pathLength="1"/><circle class="ln" cx="1204.4" cy="162.3" r="26" pathLength="1"/><circle class="ln" cx="1412.0" cy="218.0" r="26" pathLength="1"/>
-<path class="ln cl" d="M880 370H1640M1260 -10V750" pathLength="1"/>
-<g class="dim"><path class="ln" d="M930 700H1590M930 688V712M1590 688V712" pathLength="1"/></g>
-<g class="datum"><path class="ln" d="M1590 410H1660"/><path class="ln" d="M1660 410l0 -22l22 0l0 22z" /><text x="1671" y="404">A</text></g>
-</svg>
+  <img class="hero-photo" src="images/dobot-cutout.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="hero-main">
     <div class="eyebrow">Mechanical Engineer · FEA · Additive Manufacturing · Precision Design</div>
