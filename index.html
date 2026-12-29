@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Romit Dhar | Mechanical Engineer Portfolio">
 <meta property="og:description" content="FEA, additive manufacturing, advanced materials and precision design. M.S. Mechanical Engineering, University of Georgia. Available June 2027.">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#0b0f16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='white'%3ERD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,20 +18,20 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #ffffff;
-    --bg1: #f8f9fc;
-    --bg2: #f1f3f7;
-    --border: #e2e6ee;
-    --text: #111827;
-    --text2: #4b5563;
-    --text3: #6b7280;
-    --accent: #2563eb;
-    --accent-dark: #1d4ed8;
-    --accent-light: #eff6ff;
+    --bg: #0b0f16;
+    --bg1: #111722;
+    --bg2: #161d2b;
+    --border: #232d3f;
+    --text: #e8ebf1;
+    --text2: #aeb6c4;
+    --text3: #808b9e;
+    --accent: #5a9bff;
+    --accent-dark: #3d82f0;
+    --accent-light: rgba(90,155,255,.10);
     --serif: 'DM Serif Display', Georgia, serif;
     --sans: 'Inter', system-ui, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color-scheme: light only;
+    color-scheme: dark only;
   }
 
   html { scroll-behavior: smooth; }
@@ -40,7 +40,7 @@
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   section[id] { scroll-margin-top: 72px; }
 
-  .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 300; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #06101f; padding: .5rem 1rem; z-index: 300; }
   .skip:focus { left: 0; }
 
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
@@ -62,13 +62,13 @@
   /* NAV */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    background: rgba(11,15,22,0.88); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   .nav-in { max-width: 1040px; margin: 0 auto; padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
   .nav-name { font-family: var(--serif); font-size: 1.1rem; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: .6rem; }
   .monogram {
-    width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: #fff;
+    width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: #06101f;
     display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; letter-spacing: .02em;
   }
   .nav-links { display: flex; gap: 1.4rem; list-style: none; }
@@ -94,7 +94,7 @@
   .hero .tagline { font-size: 1.15rem; color: var(--text2); max-width: 640px; margin-bottom: 1.5rem; }
   .avail {
     display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 500;
-    color: var(--text); background: var(--accent-light); border: 1px solid #dbe7fd;
+    color: var(--text); background: var(--accent-light); border: 1px solid rgba(90,155,255,.28);
     border-radius: 20px; padding: .3rem .85rem; margin-bottom: 1.75rem;
   }
   .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
@@ -104,7 +104,7 @@
     padding: .65rem 1.2rem; border-radius: 6px; font-size: .9rem; font-weight: 500; font-family: inherit;
     text-decoration: none; transition: all .15s; cursor: pointer; border: none;
   }
-  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary { background: var(--accent); color: #06101f; font-weight: 600; }
   .btn-primary:hover { background: var(--accent-dark); }
   .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
   .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
@@ -134,7 +134,7 @@
   .timeline li { position: relative; padding: 0 0 1.35rem 1.4rem; }
   .timeline li::before {
     content: ""; position: absolute; left: -7px; top: .3rem; width: 12px; height: 12px;
-    border-radius: 50%; background: #fff; border: 2px solid var(--text3);
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--text3);
   }
   .timeline li.now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
   .timeline li.next::before { border-style: dashed; }
@@ -147,15 +147,15 @@
   .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .project-card {
     display: flex; flex-direction: column; text-align: left; font: inherit;
-    background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background: var(--bg1); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
     cursor: pointer; color: inherit; text-decoration: none; transition: box-shadow .18s, transform .18s, border-color .18s;
   }
-  .project-card:hover, .project-card:focus-visible { box-shadow: 0 10px 28px rgba(17,24,39,.09); transform: translateY(-2px); border-color: #cfd8ea; }
+  .project-card:hover, .project-card:focus-visible { box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: translateY(-2px); border-color: #35445f; }
   .card-thumb { height: 200px; background: var(--bg2); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
   .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .card-badge {
     position: absolute; left: .75rem; top: .75rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
-    text-transform: uppercase; background: rgba(255,255,255,.95); color: var(--text); border: 1px solid var(--border);
+    text-transform: uppercase; background: rgba(11,15,22,.85); color: var(--text); border: 1px solid var(--border);
     border-radius: 20px; padding: .2rem .65rem;
   }
   .card-body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
@@ -195,9 +195,9 @@
   .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .skill-group { border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem 1.5rem; background: var(--bg1); }
   .skill-group h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; margin-bottom: .9rem; }
-  .skill { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; padding: .3rem .7rem; border-radius: 6px; background: #fff; border: 1px solid var(--border); margin: 0 .35rem .45rem 0; }
+  .skill { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; padding: .3rem .7rem; border-radius: 6px; background: var(--bg1); border: 1px solid var(--border); margin: 0 .35rem .45rem 0; }
   .skill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--accent); }
-  .skill.pro { border-color: #cfdcf8; background: var(--accent-light); }
+  .skill.pro { border-color: rgba(90,155,255,.4); background: var(--accent-light); }
   .skill.pro::before { background: var(--accent); }
   .legend { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .82rem; color: var(--text2); margin-bottom: 1.5rem; }
   .legend span { display: inline-flex; align-items: center; gap: .45rem; }
@@ -211,7 +211,7 @@
   .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--text2); margin-bottom: .35rem; }
   .field input, .field textarea {
     width: 100%; font: inherit; font-size: .92rem; padding: .65rem .8rem; border: 1.5px solid var(--border);
-    border-radius: 6px; background: #fff; color: var(--text);
+    border-radius: 6px; background: var(--bg2); color: var(--text);
   }
   .field textarea { min-height: 140px; resize: vertical; }
   .field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
@@ -225,7 +225,7 @@
   footer { background: var(--bg1); border-top: 1px solid var(--border); padding: 2.5rem 0 2rem; }
   .titleblock {
     display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; border: 2px solid var(--text);
-    font-family: var(--mono); font-size: .72rem; color: var(--text); background: #fff;
+    font-family: var(--mono); font-size: .72rem; color: var(--text); background: var(--bg1);
   }
   .titleblock > div { padding: .6rem .8rem; border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); }
   .titleblock > div:nth-child(4n) { border-right: none; }
@@ -238,14 +238,14 @@
   /* CASE STUDY MODAL */
   .modal { position: fixed; inset: 0; z-index: 200; overflow-y: auto; display: none; }
   .modal.open { display: block; }
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,.6); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2,4,8,.78); }
   .modal-card {
-    position: relative; max-width: 860px; margin: 4vh auto; background: #fff; border-radius: 14px;
+    position: relative; max-width: 860px; margin: 4vh auto; background: var(--bg1); border: 1px solid var(--border); border-radius: 14px;
     box-shadow: 0 24px 60px rgba(0,0,0,.3); outline: none; overflow: hidden;
   }
   .modal-close {
     position: sticky; top: .9rem; float: right; margin: .9rem .9rem 0 0; z-index: 5;
-    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg2);
     font-size: 1rem; cursor: pointer; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.12);
   }
   .modal-close:hover { color: var(--accent); border-color: var(--accent); }
@@ -276,6 +276,7 @@
   .img-row img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
   .img-row figcaption { font-size: .78rem; color: var(--text3); margin-top: .5rem; text-align: center; }
   .img-full { margin: 1.75rem 0; }
+  .img-full figure + figure { margin-top: 1.6rem; }
   .img-full img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
   .img-full figcaption { font-size: .78rem; color: var(--text3); margin-top: .5rem; text-align: center; }
   .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
@@ -296,7 +297,7 @@
   @media (max-width: 720px) {
     .menu-btn { display: inline-block; }
     .nav-links {
-      display: none; position: absolute; left: 0; right: 0; top: 60px; background: #fff;
+      display: none; position: absolute; left: 0; right: 0; top: 60px; background: var(--bg1);
       flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; border-bottom: 1px solid var(--border);
     }
     .nav-links.open { display: flex; }
@@ -417,11 +418,11 @@
     <div class="project-grid">
 
       <a class="project-card" href="#project-cnf">
-        <div class="card-thumb"><img src="images/cnf-after.jpg" alt="Carbon nanofibers aligned along the electric field" loading="lazy"><span class="card-badge">2025 to now · 97.6% lower resistance</span></div>
+        <div class="card-thumb"><img src="images/cnf-fig6-card.jpg" alt="Optical images between two copper electrodes: random CNFs at about 1.1 MOhm and aligned CNFs at about 35.6 kOhm" loading="lazy"><span class="card-badge">2025 to now · ~97% lower resistance</span></div>
         <div class="card-body">
           <div class="card-org">University of Georgia · AMAML Lab</div>
           <div class="card-title">Electric-Field-Assisted Carbon Nanofiber Alignment</div>
-          <div class="card-desc">Developed an AC dielectrophoresis process to align CNFs in polymer composites, reducing electrical resistance by 97.6% in under one minute. Built a real-time computer vision pipeline to track and classify alignment state.</div>
+          <div class="card-desc">Developed an AC dielectrophoresis process to align CNFs in polymer composites, reducing electrical resistance by ~97% in under one minute. Built a real-time computer vision pipeline to track and classify alignment state.</div>
           <div class="card-tags"><span class="tag">Research</span><span class="tag">Dielectrophoresis</span><span class="tag">Computer Vision</span><span class="tag">Composites</span></div>
           <span class="card-link">View case study →</span>
         </div>
@@ -439,7 +440,7 @@
       </a>
 
       <a class="project-card" href="#project-te">
-        <div class="card-thumb"><img src="images/te-stress-strain.jpg" alt="True stress versus true strain curve" loading="lazy" style="object-fit:contain;background:#fff"><span class="card-badge">2025 · 25% faster analysis</span></div>
+        <div class="card-thumb"><img src="images/te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy"><span class="card-badge">2025 · 25% faster analysis</span></div>
         <div class="card-body">
           <div class="card-org">TE Connectivity · Bangalore</div>
           <div class="card-title">FEA-Driven Design Validation for OEM Connector Assemblies</div>
@@ -461,7 +462,7 @@
       </a>
 
       <a class="project-card" href="#project-robot">
-        <div class="card-thumb"><img src="images/robot-webots-ur5e.jpg" alt="Webots simulation of the waste sorting work cell" loading="lazy"><span class="card-badge">2024 · ~90% accuracy</span></div>
+        <div class="card-thumb"><img src="images/dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy" style="object-position:50% 8%"><span class="card-badge">2024 · ~90% accuracy</span></div>
         <div class="card-body">
           <div class="card-org">Design Project · Jun to Nov 2024</div>
           <div class="card-title">Robotic Waste Segregation System</div>
@@ -506,7 +507,7 @@
         <div class="job-org">AMAML Lab, University of Georgia · Advisor: Prof. Kenan Song</div>
         <ul>
           <li>Built electric-field setups (parallel electrodes, function generator, microscopy, resistance measurement) to study CNF alignment kinetics.</li>
-          <li>Aligned CNFs in under a minute at 100 V/mm and 1 kHz, cutting resistance <strong>97.6%</strong> (1.1 MΩ to 26.5 kΩ); manuscript in preparation.</li>
+          <li>Aligned CNFs in under a minute at 100 V/mm and 1 kHz, cutting resistance <strong>~97%</strong> (1.1 MΩ to 35.6 kΩ); manuscript in preparation.</li>
           <li>Developing an FDM microfluidic fabrication workflow (Bambu Lab X1 Carbon); tuning process parameters for repeatable channel geometry and dimensional accuracy.</li>
           <li>Characterizing 3D-printable dental resin composites for curing behavior and mechanical performance.</li>
         </ul>
@@ -716,7 +717,7 @@
     <div><div class="meta-label">Field Strength</div><div class="meta-val">100 V/mm AC</div></div>
     <div><div class="meta-label">Frequency</div><div class="meta-val">1 kHz</div></div>
     <div><div class="meta-label">Alignment Time</div><div class="meta-val">&lt; 60 seconds</div></div>
-    <div><div class="meta-label">Resistance Drop</div><div class="meta-val">97.6%</div></div>
+    <div><div class="meta-label">Resistance Drop</div><div class="meta-val">~97%</div></div>
     <div><div class="meta-label">Status</div><div class="meta-val">Ongoing, being prepared for publication</div></div>
   </div>
   <div class="case-body">
@@ -737,14 +738,10 @@
     <p>Dielectrophoresis (DEP) is the movement of polarizable particles in a non-uniform electric field. Under an AC field, CNFs experience a torque that tends to align them along field lines. The key insight: <strong>AC fields can drive alignment without net particle transport</strong>, which means fibers move into orientation without clumping at the electrodes.</p>
     <p>Copper electrodes were patterned to create a uniform field region, and the CNF-doped dimethylformamide (DMF) suspension was deposited between them. A function generator supplied the AC field at controlled voltage and frequency, with optical and digital microscopy and resistance measurement used to follow alignment.</p>
 
-    <div class="img-row">
+    <div class="img-full">
       <figure>
-        <img src="images/cnf-before.jpg" alt="Dispersed CNFs before field application" loading="lazy">
-        <figcaption>Before: CNFs randomly dispersed between copper electrodes</figcaption>
-      </figure>
-      <figure>
-        <img src="images/cnf-after.jpg" alt="Aligned CNFs after field application" loading="lazy">
-        <figcaption>After: CNFs aligned parallel to field direction</figcaption>
+        <img src="images/cnf-fig6-full.jpg" alt="Optical images between copper electrodes: random CNF distribution at about 1.1 MOhm and aligned CNF distribution at about 35.6 kOhm" loading="lazy">
+        <figcaption>Optical images of CNFs between parallel electrodes without field (about 1.1 MΩ) and with field applied (about 35.6 kΩ). Scale bar 500 µm.</figcaption>
       </figure>
     </div>
 
@@ -784,7 +781,7 @@
 
     <h2>Results</h2>
     <div class="results-grid">
-      <div class="result-card"><div class="result-num">97.6%</div><div class="result-label">reduction in electrical resistance (1.1 MΩ → 26.5 kΩ)</div></div>
+      <div class="result-card"><div class="result-num">~97%</div><div class="result-label">reduction in electrical resistance (1.1 MΩ → 35.6 kΩ)</div></div>
       <div class="result-card"><div class="result-num">&lt;60 s</div><div class="result-label">alignment time at optimal parameters</div></div>
       <div class="result-card"><div class="result-num">1 kHz</div><div class="result-label">optimal AC frequency for alignment across all field strengths</div></div>
       <div class="result-card"><div class="result-num">3-state</div><div class="result-label">real-time CV classifier tracking DISPERSED / ALIGNING / ALIGNED</div></div>
@@ -883,8 +880,8 @@
 
     <div class="img-full">
       <figure>
-        <img src="images/te-stress-strain.jpg" alt="True stress versus true strain curve, stress in MPa" loading="lazy">
-        <figcaption>True stress vs. true strain curve (stress in MPa)</figcaption>
+        <img src="images/te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy">
+        <figcaption>FEA validation workflow (original diagram, no TE data or geometry)</figcaption>
       </figure>
     </div>
 
@@ -973,6 +970,10 @@
     <p>Sorting mixed waste by hand is slow and inconsistent. This project designed an automated pick-and-place system that detects items and sorts them using the MG400 robot arm.</p>
 
     <div class="img-full">
+      <figure>
+        <img src="images/dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy">
+        <figcaption>Dobot desktop robot arm (representative product photo)</figcaption>
+      </figure>
       <figure>
         <img src="images/robot-webots-ur5e.jpg" alt="Webots simulation of the sorting work cell with two UR5e arms, conveyor, crates and pallet" loading="lazy">
         <figcaption>Webots simulation of the sorting work cell: UR5e arms, conveyor, crates and pallet</figcaption>
