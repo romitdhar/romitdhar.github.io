@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romit Dhar | Mechanical Engineer Portfolio</title>
-<meta name="description" content="Portfolio of Romit Dhar, mechanical engineer (M.S., University of Georgia) working on FEA, additive manufacturing, advanced materials and precision design. Available from June 2027.">
+<meta name="description" content="Portfolio of Romit Dhar, mechanical engineer (M.S., University of Georgia) working on FEA, additive manufacturing, advanced materials and precision design. Available June 2027.">
 <meta name="author" content="Romit Dhar">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Romit Dhar | Mechanical Engineer Portfolio">
 <meta property="og:description" content="FEA, additive manufacturing, advanced materials and precision design. M.S. Mechanical Engineering, University of Georgia. Available June 2027.">
 <meta name="theme-color" content="#2563eb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='white'%3ERD%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -26,119 +26,161 @@
     --text2: #4b5563;
     --text3: #6b7280;
     --accent: #2563eb;
+    --accent-dark: #1d4ed8;
     --accent-light: #eff6ff;
     --serif: 'DM Serif Display', Georgia, serif;
     --sans: 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color-scheme: light only;
   }
 
   html { scroll-behavior: smooth; }
   body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  body.modal-open { overflow: hidden; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  section[id] { scroll-margin-top: 72px; }
 
-  .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 200; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 300; }
   .skip:focus { left: 0; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 4.5rem 0 3.5rem; border-top: 1px solid var(--border); }
+  .section-label {
+    font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: .6rem;
+  }
+  .section h2.title {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    line-height: 1.2; margin-bottom: 2rem;
+  }
+  .sub-label {
+    font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--text3); margin: 2.5rem 0 1rem;
+  }
+  .sub-label:first-child { margin-top: 0; }
 
   /* NAV */
   nav {
     position: sticky; top: 0; z-index: 100;
     background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2rem; height: 60px;
   }
-  .nav-name { font-family: var(--serif); font-size: 1.1rem; color: var(--text); text-decoration: none; }
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-in { max-width: 1040px; margin: 0 auto; padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-name { font-family: var(--serif); font-size: 1.1rem; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: .6rem; }
+  .monogram {
+    width: 30px; height: 30px; border-radius: 7px; background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; letter-spacing: .02em;
+  }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; }
   .nav-links a {
-    font-size: 0.875rem; font-weight: 500; color: var(--text2);
-    text-decoration: none; transition: color .15s;
+    font-size: .85rem; font-weight: 500; color: var(--text2);
+    text-decoration: none; transition: color .15s; padding: .25rem 0; border-bottom: 2px solid transparent;
   }
-  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-  /* PAGE ROUTING */
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* HOME */
-  .hero { max-width: 760px; margin: 0 auto; padding: 5rem 2rem 3rem; }
-  .hero-label {
-    font-size: 0.75rem; font-weight: 600; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--border); border-radius: 6px;
+    font: inherit; font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--text);
+    padding: .35rem .7rem; cursor: pointer;
   }
+
+  /* HERO */
+  .hero { padding: 5.5rem 0 4rem; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
   .hero h1 {
-    font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.5rem);
-    line-height: 1.15; color: var(--text); margin-bottom: 1.25rem; font-weight: 400;
+    font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 8vw, 5.4rem);
+    line-height: 1.02; letter-spacing: -.01em; margin-bottom: 1.25rem; text-transform: uppercase;
   }
-  .hero p { font-size: 1.1rem; color: var(--text2); max-width: 580px; margin-bottom: 1.25rem; }
-  .hero .avail {
+  .hero .tagline { font-size: 1.15rem; color: var(--text2); max-width: 640px; margin-bottom: 1.5rem; }
+  .avail {
     display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 500;
     color: var(--text); background: var(--accent-light); border: 1px solid #dbe7fd;
     border-radius: 20px; padding: .3rem .85rem; margin-bottom: 1.75rem;
   }
-  .hero .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+  .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
   .hero-links { display: flex; gap: .75rem; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: .4rem;
-    padding: .55rem 1.1rem; border-radius: 6px; font-size: .875rem; font-weight: 500;
+    padding: .65rem 1.2rem; border-radius: 6px; font-size: .9rem; font-weight: 500; font-family: inherit;
     text-decoration: none; transition: all .15s; cursor: pointer; border: none;
   }
   .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #1d4ed8; }
+  .btn-primary:hover { background: var(--accent-dark); }
   .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
   .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-  .skills-strip { max-width: 760px; margin: 0 auto; padding: 0 2rem 3rem; }
-  .skills-strip .section-label { margin-bottom: .9rem; }
-  .skill-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
   .chip {
     font-size: .8rem; font-weight: 500; padding: .3rem .75rem; border-radius: 6px;
     background: var(--bg1); color: var(--text); border: 1px solid var(--border);
   }
+  .hero .chips { margin-top: 2.75rem; }
 
-  .divider { border: none; border-top: 1px solid var(--border); margin: 0 2rem; }
+  /* SUMMARY */
+  .summary-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: start; }
+  .summary-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
+  .portrait { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+  .summary-text p { color: var(--text2); line-height: 1.75; margin-bottom: 1rem; }
+  .summary-text p strong { color: var(--text); }
+  .summary-text a { color: var(--accent); text-decoration: none; }
+  .summary-text a:hover { text-decoration: underline; }
+  .two-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.25rem; }
+  .check-list { list-style: none; }
+  .check-list li { position: relative; padding-left: 1.25rem; color: var(--text2); font-size: .9rem; line-height: 1.55; margin-bottom: .6rem; }
+  .check-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .check-list.grow li::before { background: transparent; border: 1.5px solid var(--accent); }
+
+  .timeline { list-style: none; border-left: 2px solid var(--border); margin-left: .35rem; }
+  .timeline li { position: relative; padding: 0 0 1.35rem 1.4rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: .3rem; width: 12px; height: 12px;
+    border-radius: 50%; background: #fff; border: 2px solid var(--text3);
+  }
+  .timeline li.now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+  .timeline li.next::before { border-style: dashed; }
+  .tl-date { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
+  .tl-title { font-size: .95rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .tl-sub { font-size: .85rem; color: var(--text2); }
+  .here { display: inline-block; margin-left: .4rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); border-radius: 20px; padding: .1rem .55rem; vertical-align: middle; }
 
   /* PROJECT CARDS */
-  .projects-section { max-width: 760px; margin: 0 auto; padding: 3.5rem 2rem 2.5rem; }
-  .section-label {
-    font-size: .7rem; font-weight: 700; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--text3); margin-bottom: 2rem;
-  }
+  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .project-card {
-    display: flex; gap: 1.5rem; align-items: flex-start;
-    padding: 1.75rem 0; border-bottom: 1px solid var(--border); cursor: pointer;
-    color: inherit; text-decoration: none;
+    display: flex; flex-direction: column; text-align: left; font: inherit;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    cursor: pointer; color: inherit; text-decoration: none; transition: box-shadow .18s, transform .18s, border-color .18s;
   }
-  .project-card:last-child { border-bottom: none; }
-  .card-thumb {
-    width: 100px; height: 72px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
-    background: var(--bg2); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
+  .project-card:hover, .project-card:focus-visible { box-shadow: 0 10px 28px rgba(17,24,39,.09); transform: translateY(-2px); border-color: #cfd8ea; }
+  .card-thumb { height: 200px; background: var(--bg2); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-badge {
+    position: absolute; left: .75rem; top: .75rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; background: rgba(255,255,255,.95); color: var(--text); border: 1px solid var(--border);
+    border-radius: 20px; padding: .2rem .65rem;
   }
-  .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .card-body { flex: 1; }
-  .card-org {
-    font-size: .7rem; font-weight: 600; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--text3); margin-bottom: .35rem;
-  }
-  .card-title {
-    font-family: var(--serif); font-size: 1.2rem; color: var(--text);
-    margin-bottom: .4rem; line-height: 1.3;
-  }
-  .card-desc { font-size: .9rem; color: var(--text2); line-height: 1.5; margin-bottom: .75rem; }
-  .card-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
-  .tag {
-    font-size: .7rem; font-weight: 500; padding: .2rem .55rem; border-radius: 20px;
-    background: var(--bg2); color: var(--text2); border: 1px solid var(--border);
-  }
-  .card-arrow {
-    color: var(--text3); font-size: 1.2rem; margin-top: .25rem; flex-shrink: 0;
-    transition: transform .15s, color .15s;
-  }
-  .project-card:hover .card-arrow, .project-card:focus-visible .card-arrow { transform: translateX(4px); color: var(--accent); }
-  .project-card:hover .card-title, .project-card:focus-visible .card-title { color: var(--accent); }
+  .card-body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .card-org { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: .4rem; }
+  .card-title { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; margin-bottom: .5rem; color: var(--text); }
+  .card-desc { font-size: .9rem; color: var(--text2); line-height: 1.55; margin-bottom: .9rem; }
+  .card-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tag { font-size: .7rem; font-weight: 500; padding: .2rem .55rem; border-radius: 20px; background: var(--bg2); color: var(--text2); border: 1px solid var(--border); }
+  .card-link { margin-top: auto; font-size: .88rem; font-weight: 600; color: var(--accent); }
+  .project-card:hover .card-link { text-decoration: underline; }
 
-  /* PUBLICATIONS */
-  .pubs-section { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+  /* RESUME */
+  .resume-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .resume-top .title { margin-bottom: 0 !important; }
+  .job { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 1.6rem 0; border-top: 1px solid var(--border); }
+  .job:first-of-type { border-top: none; }
+  .job-meta .job-date { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); }
+  .job-meta .job-loc { font-size: .85rem; color: var(--text3); margin-top: .2rem; }
+  .job-role { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+  .job-org { font-size: .92rem; font-weight: 500; color: var(--accent); margin-bottom: .6rem; }
+  .job ul { padding-left: 1.2rem; color: var(--text2); }
+  .job li { line-height: 1.65; margin-bottom: .4rem; font-size: .93rem; }
+  .job li strong { color: var(--text); }
+
+  /* RESEARCH */
   .pub { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
   .pub:last-child { border-bottom: none; }
   .pub-title { font-family: var(--serif); font-size: 1.1rem; line-height: 1.35; margin-bottom: .4rem; }
@@ -147,54 +189,88 @@
   .pub-venue { font-size: .85rem; color: var(--text3); }
   .pub-venue a { color: var(--accent); text-decoration: none; }
   .pub-venue a:hover { text-decoration: underline; }
+  .interest-text { color: var(--text2); line-height: 1.75; max-width: 720px; margin-top: 1.25rem; }
 
-  /* CASE STUDY PAGE */
-  .case-back { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 0; }
-  .back-btn {
-    font-size: .85rem; font-weight: 500; color: var(--text2);
-    background: none; border: none; cursor: pointer; display: inline-flex;
-    align-items: center; gap: .35rem; padding: .4rem 0; text-decoration: none;
-    transition: color .15s;
-  }
-  .back-btn:hover { color: var(--accent); }
+  /* SKILLS */
+  .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .skill-group { border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem 1.5rem; background: var(--bg1); }
+  .skill-group h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; margin-bottom: .9rem; }
+  .skill { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 500; padding: .3rem .7rem; border-radius: 6px; background: #fff; border: 1px solid var(--border); margin: 0 .35rem .45rem 0; }
+  .skill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .skill.pro { border-color: #cfdcf8; background: var(--accent-light); }
+  .skill.pro::before { background: var(--accent); }
+  .legend { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .82rem; color: var(--text2); margin-bottom: 1.5rem; }
+  .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent); display: inline-block; }
+  .legend i.fill { background: var(--accent); }
 
-  .case-header { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 3rem; border-bottom: 1px solid var(--border); }
-  .case-org {
-    font-size: .72rem; font-weight: 700; letter-spacing: .13em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: .75rem;
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
+  form.contact { display: grid; gap: 1rem; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--text2); margin-bottom: .35rem; }
+  .field input, .field textarea {
+    width: 100%; font: inherit; font-size: .92rem; padding: .65rem .8rem; border: 1.5px solid var(--border);
+    border-radius: 6px; background: #fff; color: var(--text);
   }
-  .case-header h1 {
-    font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.8rem);
-    line-height: 1.2; margin-bottom: 1rem; font-weight: 400;
-  }
-  .case-header .lead { font-size: 1.05rem; color: var(--text2); max-width: 580px; line-height: 1.6; }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; }
+  .form-note { font-size: .8rem; color: var(--text3); }
+  .contact-list { list-style: none; display: grid; gap: 1rem; }
+  .contact-list .k { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); }
+  .contact-list a, .contact-list span.v { font-size: .98rem; color: var(--text); text-decoration: none; }
+  .contact-list a:hover { color: var(--accent); }
 
+  /* TITLE BLOCK FOOTER */
+  footer { background: var(--bg1); border-top: 1px solid var(--border); padding: 2.5rem 0 2rem; }
+  .titleblock {
+    display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; border: 2px solid var(--text);
+    font-family: var(--mono); font-size: .72rem; color: var(--text); background: #fff;
+  }
+  .titleblock > div { padding: .6rem .8rem; border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); }
+  .titleblock > div:nth-child(4n) { border-right: none; }
+  .titleblock > div:nth-last-child(-n+4) { border-bottom: none; }
+  .tb-k { display: block; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: .15rem; }
+  .tb-v { font-weight: 600; }
+  .tb-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+  .copyright { font-size: .75rem; color: var(--text3); margin-top: 1rem; }
+
+  /* CASE STUDY MODAL */
+  .modal { position: fixed; inset: 0; z-index: 200; overflow-y: auto; display: none; }
+  .modal.open { display: block; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,.6); }
+  .modal-card {
+    position: relative; max-width: 860px; margin: 4vh auto; background: #fff; border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.3); outline: none; overflow: hidden;
+  }
+  .modal-close {
+    position: sticky; top: .9rem; float: right; margin: .9rem .9rem 0 0; z-index: 5;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
+    font-size: 1rem; cursor: pointer; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .modal-close:hover { color: var(--accent); border-color: var(--accent); }
+
+  .case-header { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+  .case-org { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+  .case-header h1 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 1rem; font-weight: 400; }
+  .case-header .lead { font-size: 1.05rem; color: var(--text2); max-width: 600px; line-height: 1.6; }
   .case-meta {
-    max-width: 760px; margin: 0 auto; padding: 2rem;
+    max-width: 760px; margin: 0 auto; padding: 1.75rem 2rem;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 1.5rem; border-bottom: 1px solid var(--border);
   }
   .meta-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: .3rem; }
   .meta-val { font-size: .9rem; font-weight: 500; color: var(--text); }
-
-  .case-body { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 4rem; }
-  .case-body h2 {
-    font-family: var(--serif); font-size: 1.5rem; color: var(--text);
-    margin: 2.75rem 0 .9rem; padding-top: .5rem; font-weight: 400;
-  }
+  .case-body { max-width: 760px; margin: 0 auto; padding: 2.5rem 2rem 3.5rem; }
+  .case-body h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--text); margin: 2.5rem 0 .9rem; padding-top: .5rem; font-weight: 400; }
   .case-body h2:first-child { margin-top: 0; }
   .case-body p { color: var(--text2); line-height: 1.75; margin-bottom: 1rem; }
   .case-body p strong { color: var(--text); }
   .case-body ul { color: var(--text2); padding-left: 1.25rem; margin-bottom: 1rem; }
   .case-body li { line-height: 1.75; margin-bottom: .35rem; }
   .case-body li strong { color: var(--text); }
-
-  .callout {
-    background: var(--accent-light); border-left: 3px solid var(--accent);
-    border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.5rem 0;
-  }
+  .callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
   .callout p { color: var(--text); margin: 0 !important; }
-
   .img-row { display: flex; gap: 1rem; margin: 1.75rem 0; flex-wrap: wrap; }
   .img-row figure { flex: 1; min-width: 200px; }
   .img-row img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
@@ -202,51 +278,36 @@
   .img-full { margin: 1.75rem 0; }
   .img-full img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
   .img-full figcaption { font-size: .78rem; color: var(--text3); margin-top: .5rem; text-align: center; }
-
-  .results-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 1rem; margin: 1.5rem 0;
-  }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
   .result-card { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; }
   .result-num { font-family: var(--serif); font-size: 1.9rem; color: var(--accent); line-height: 1; margin-bottom: .3rem; }
   .result-label { font-size: .8rem; color: var(--text2); line-height: 1.4; }
+  .status-note { font-size: .82rem; color: var(--text3); background: var(--bg1); border: 1px solid var(--border); border-radius: 6px; padding: .6rem .9rem; margin-top: 1.5rem; }
 
-  .status-note {
-    font-size: .82rem; color: var(--text3); background: var(--bg1);
-    border: 1px solid var(--border); border-radius: 6px; padding: .6rem .9rem; margin-top: 1.5rem;
+  @media (max-width: 860px) {
+    .summary-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .job { grid-template-columns: 1fr; gap: .6rem; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock > div:nth-child(4n) { border-right: 1px solid var(--text); }
+    .titleblock > div:nth-child(2n) { border-right: none; }
+    .titleblock > div:nth-last-child(-n+4) { border-bottom: 1px solid var(--text); }
+    .titleblock > div:nth-last-child(-n+2) { border-bottom: none; }
   }
-
-  /* ABOUT PAGE */
-  .about-wrap { max-width: 680px; margin: 0 auto; padding: 4rem 2rem 4rem; }
-  .about-wrap h1 { font-family: var(--serif); font-size: 2.2rem; margin-bottom: 1.5rem; font-weight: 400; }
-  .about-wrap p { color: var(--text2); line-height: 1.75; margin-bottom: 1rem; }
-  .about-wrap h2 { font-family: var(--serif); font-size: 1.3rem; margin: 2rem 0 .75rem; font-weight: 400; }
-  .about-wrap ul { color: var(--text2); padding-left: 1.25rem; margin-bottom: 1rem; }
-  .about-wrap li { line-height: 1.7; margin-bottom: .3rem; }
-  .about-head { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
-  .about-head h1 { margin-bottom: 0; }
-  .about-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
-  .about-wrap a.inline { color: var(--accent); text-decoration: none; }
-  .about-wrap a.inline:hover { text-decoration: underline; }
-
-  /* FOOTER / CONTACT */
-  footer { border-top: 1px solid var(--border); background: var(--bg1); }
-  .footer-in { max-width: 760px; margin: 0 auto; padding: 2.5rem 2rem; display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .footer-in h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; margin-bottom: .4rem; }
-  .footer-in p { font-size: .9rem; color: var(--text2); max-width: 320px; }
-  .footer-links { list-style: none; display: grid; gap: .45rem; font-size: .9rem; }
-  .footer-links a { color: var(--text2); text-decoration: none; }
-  .footer-links a:hover { color: var(--accent); }
-  .copyright { max-width: 760px; margin: 0 auto; padding: 0 2rem 2rem; font-size: .75rem; color: var(--text3); }
-
-  @media (max-width: 600px) {
-    .project-card { flex-direction: column; }
-    .card-thumb { width: 100%; height: 160px; }
+  @media (max-width: 720px) {
+    .menu-btn { display: inline-block; }
+    .nav-links {
+      display: none; position: absolute; left: 0; right: 0; top: 60px; background: #fff;
+      flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: .7rem 0; border-bottom: 1px solid var(--bg2); }
+    .project-grid, .skill-groups, .two-lists, .row2 { grid-template-columns: 1fr; }
+    .wrap, .nav-in { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero { padding-top: 3.5rem; }
+    .summary-head { flex-direction: column; align-items: flex-start; }
+    .case-header, .case-meta, .case-body { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .modal-card { margin: 0; border-radius: 0; min-height: 100vh; }
     .img-row { flex-direction: column; }
-    nav { padding: 0 1rem; }
-    .nav-links { gap: 1rem; }
-    .about-photo { width: 96px; height: 96px; }
-    .hero, .skills-strip, .projects-section, .pubs-section, .case-back, .case-header, .case-meta, .case-body, .about-wrap, .footer-in, .copyright { padding-left: 1.25rem; padding-right: 1.25rem; }
   }
 </style>
 </head>
@@ -254,171 +315,398 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main">
-  <a class="nav-name" href="#home">Romit Dhar</a>
-  <ul class="nav-links">
-    <li><a href="#home" id="nav-home" class="active">Work</a></li>
-    <li><a href="#about" id="nav-about">About</a></li>
-    <li><a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-    <li><a href="https://www.linkedin.com/in/romit-dhar-1bb8a6315/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-  </ul>
+  <div class="nav-in">
+    <a class="nav-name" href="#home"><span class="monogram" aria-hidden="true">RD</span>Romit Dhar</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" data-sec="home">Home</a></li>
+      <li><a href="#summary" data-sec="summary">Summary</a></li>
+      <li><a href="#projects" data-sec="projects">Projects</a></li>
+      <li><a href="#resume" data-sec="resume">Resume</a></li>
+      <li><a href="#research" data-sec="research">Research</a></li>
+      <li><a href="#skills" data-sec="skills">Skills</a></li>
+      <li><a href="#contact" data-sec="contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <main id="main">
 
-<!-- ═══════════════════════════════ HOME PAGE ═══════════════════════════════ -->
-<div id="page-home" class="page active">
-  <div class="hero">
-    <div class="hero-label">Romit Dhar · Athens, GA</div>
-    <h1>Mechanical engineer: FEA, additive manufacturing and precision design.</h1>
-    <p>M.S. candidate at the University of Georgia, researching electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing in the AMAML Lab. Previously FEA at TE Connectivity and process improvement at Subros.</p>
+<!-- ═══════════════ HOME / HERO ═══════════════ -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Mechanical Engineer · FEA · Additive Manufacturing · Precision Design</div>
+    <h1>Romit Dhar</h1>
+    <p class="tagline">I take designs from CAD and hand calculations through simulation, build and test. M.S. candidate at the University of Georgia, working on electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing.</p>
     <div class="avail">Graduating May 2027 · Available from June 2027 · Open to relocation</div>
     <div class="hero-links">
-      <a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">Resume (PDF)</a>
-      <a href="mailto:romit.dhar2003@gmail.com" class="btn btn-outline">Email me</a>
-      <a href="https://grabcad.com/romit.dhar-1" target="_blank" rel="noopener" class="btn btn-outline">GrabCAD ↗</a>
-      <a href="https://www.linkedin.com/in/romit-dhar-1bb8a6315/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+      <a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume (PDF)</a>
     </div>
-  </div>
-
-  <div class="skills-strip">
-    <div class="section-label">Tools and methods</div>
-    <div class="skill-chips">
+    <div class="chips" aria-label="Core tools">
       <span class="chip">SolidWorks</span>
       <span class="chip">ANSYS Workbench</span>
       <span class="chip">FEA</span>
       <span class="chip">GD&amp;T</span>
       <span class="chip">DFM / DFA</span>
       <span class="chip">FDM / Additive Manufacturing</span>
-      <span class="chip">Fusion 360</span>
-      <span class="chip">AutoCAD</span>
       <span class="chip">Python / OpenCV</span>
       <span class="chip">MATLAB</span>
     </div>
   </div>
+</section>
 
-  <hr class="divider">
+<!-- ═══════════════ SUMMARY ═══════════════ -->
+<section id="summary" class="section">
+  <div class="wrap">
+    <div class="section-label">Summary</div>
+    <h2 class="title">Research, product development and industrial experience.</h2>
+    <div class="summary-grid">
+      <div class="summary-text">
+        <div class="summary-head">
+          <img class="portrait" src="images/romit-dhar.jpg" alt="Portrait of Romit Dhar">
+          <p style="margin:0">I'm Romit Dhar, a mechanical engineering M.S. candidate (thesis track) at the University of Georgia, working in the <strong>AMAML Lab</strong> under Professor Kenan Song.</p>
+        </div>
+        <p>My research focuses on electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing, and I'm a co-author on a <a href="https://doi.org/10.1039/d6ma01397j" target="_blank" rel="noopener">published paper</a> on inkjet-printed carbon nanofiber sensors in <em>Materials Advances</em>.</p>
+        <p>Before graduate school I studied mechanical engineering at VIT (Vellore Institute of Technology) and did internships at TE Connectivity in Bangalore, where I worked on FEA for electrical connector assemblies, and at Subros in Noida, where I worked on assembly line process improvement for automotive HVAC compressors.</p>
+        <p>I'm interested in roles at the intersection of design, manufacturing process development, materials and simulation. I graduate in May 2027 and am available to start full time in June 2027.</p>
 
-  <div class="projects-section">
-    <div class="section-label">Selected Work</div>
-
-    <!-- Card 1: CNF -->
-    <a class="project-card" href="#cnf">
-      <div class="card-thumb"><img src="cnf-after.jpg" alt="Carbon nanofibers aligned along the electric field" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-org">University of Georgia · AMAML Lab</div>
-        <div class="card-title">Electric-Field-Assisted Carbon Nanofiber Alignment</div>
-        <div class="card-desc">Developed an AC dielectrophoresis process to align CNFs in polymer composites, reducing electrical resistance by 97.6% in under one minute. Built a real-time computer vision pipeline to track and classify alignment state.</div>
-        <div class="card-tags">
-          <span class="tag">Research</span>
-          <span class="tag">Dielectrophoresis</span>
-          <span class="tag">Computer Vision</span>
-          <span class="tag">Composite Materials</span>
+        <div class="two-lists">
+          <div>
+            <div class="sub-label">Strengths</div>
+            <ul class="check-list">
+              <li>Carrying a design from hand calculations and CAD through simulation, build and test</li>
+              <li>Tracing problems to root causes with controlled experiments and data</li>
+              <li>Working with floor, supplier and lab teams to get changes implemented</li>
+              <li>Clear documentation: drawings, bills of materials, assembly instructions and reports</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sub-label">Growing into</div>
+            <ul class="check-list grow">
+              <li>Hands-on controls and PLC programming for automation</li>
+              <li>Metal additive manufacturing</li>
+              <li>Regulated-industry quality systems and design controls</li>
+              <li>Owning a product from concept to production in a full-time role</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
 
-    <!-- Card 2: Additive manufacturing research -->
-    <a class="project-card" href="#am">
-      <div class="card-thumb"><img src="microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy" style="object-fit:contain;background:#222"></div>
-      <div class="card-body">
-        <div class="card-org">University of Georgia · AMAML Lab · In progress</div>
-        <div class="card-title">FDM Microfluidic Devices and 3D-Printable Dental Resins</div>
-        <div class="card-desc">Developing a repeatable FDM workflow for microfluidic channels on a Bambu Lab X1 Carbon, and characterizing 3D-printable dental resin composites across curing behavior and mechanical performance.</div>
-        <div class="card-tags">
-          <span class="tag">Additive Manufacturing</span>
-          <span class="tag">FDM</span>
-          <span class="tag">Microfluidics</span>
-          <span class="tag">Materials Characterization</span>
-        </div>
-      </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <!-- Card 3: TE Connectivity -->
-    <a class="project-card" href="#te">
-      <div class="card-thumb"><img src="te-stress-strain.jpg" alt="True stress versus true strain curve" loading="lazy" style="object-fit:contain;background:#fff"></div>
-      <div class="card-body">
-        <div class="card-org">TE Connectivity · Bangalore</div>
-        <div class="card-title">FEA-Driven Design Validation for OEM Connector Assemblies</div>
-        <div class="card-desc">Built parameterized ANSYS Workbench models to assess structural integrity, fatigue life and failure modes of connector assemblies under thermal and mechanical loading, cutting analysis cycle time by 25%.</div>
-        <div class="card-tags">
-          <span class="tag">FEA / ANSYS</span>
-          <span class="tag">NPI</span>
-          <span class="tag">Structural Analysis</span>
-        </div>
-      </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <!-- Card 4: Subros -->
-    <a class="project-card" href="#subros">
-      <div class="card-thumb"><img src="subros-assembly-floor.jpg" alt="Manufacturing floor at Subros" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-org">Subros Limited · Noida</div>
-        <div class="card-title">Assembly Line Process Improvement for HVAC Compressors</div>
-        <div class="card-desc">Analyzed and restructured the compressor assembly sequence on a ~200 units/day line, achieving approximately 12% efficiency gain and 5% reduction in sub-assembly defect rate through lean process mapping and workstation redesign.</div>
-        <div class="card-tags">
-          <span class="tag">Process Improvement</span>
-          <span class="tag">Lean Manufacturing</span>
-          <span class="tag">Automotive</span>
-        </div>
-      </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <!-- Card 5: Robot -->
-    <a class="project-card" href="#robot">
-      <div class="card-thumb"><img src="robot-webots-ur5e.jpg" alt="Webots simulation of the waste sorting work cell" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-org">Design Project · 2024</div>
-        <div class="card-title">Robotic Waste Segregation System</div>
-        <div class="card-desc">Designed a pick-and-place automation system around the MG400 robot arm, from CAD and Webots simulation through system integration and testing, reaching 15 to 20 items per minute at about 90% detection accuracy.</div>
-        <div class="card-tags">
-          <span class="tag">Machine Design</span>
-          <span class="tag">CAD</span>
-          <span class="tag">Robotics</span>
-          <span class="tag">Simulation</span>
-        </div>
-      </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <!-- Card 6: Product design -->
-    <a class="project-card" href="#design">
-      <div class="card-thumb"><img src="flange-gdt-drawing.jpg" alt="Flange drawing with GD&amp;T callouts" loading="lazy" style="object-fit:contain;background:#fffff8"></div>
-      <div class="card-body">
-        <div class="card-org">Design Project · 2023 to 2024</div>
-        <div class="card-title">Product Teardown, DFM/DFA and GD&amp;T Analysis</div>
-        <div class="card-desc">Reverse-engineered consumer products to understand materials, manufacturing processes and assembly strategy, then applied GD&amp;T and tolerance stack-up analysis to improve fit and reduce assembly complexity.</div>
-        <div class="card-tags">
-          <span class="tag">DFM / DFA</span>
-          <span class="tag">GD&amp;T</span>
-          <span class="tag">Tolerance Stack-Up</span>
-        </div>
-      </div>
-      <div class="card-arrow" aria-hidden="true">→</div>
-    </a>
+      <aside>
+        <div class="sub-label">Career progression</div>
+        <ul class="timeline">
+          <li><div class="tl-date">Sep 2021 to May 2025</div><div class="tl-title">B.Tech Mechanical Engineering</div><div class="tl-sub">Vellore Institute of Technology</div></li>
+          <li><div class="tl-date">Aug to Oct 2023</div><div class="tl-title">Industrial Intern</div><div class="tl-sub">Subros · HVAC compressor assembly line</div></li>
+          <li><div class="tl-date">Jun to Nov 2024</div><div class="tl-title">Robotic waste segregation project</div><div class="tl-sub">MG400 arm · CAD, simulation, testing</div></li>
+          <li><div class="tl-date">Jan to May 2025</div><div class="tl-title">Project Intern, R&amp;D</div><div class="tl-sub">TE Connectivity · FEA of connectors</div></li>
+          <li class="now"><div class="tl-date">Aug 2025 to present</div><div class="tl-title">M.S. Mechanical Engineering <span class="here">I am here</span></div><div class="tl-sub">University of Georgia · Graduate Research Assistant, AMAML Lab</div></li>
+          <li class="next"><div class="tl-date">June 2027</div><div class="tl-title">Full-time engineering role</div><div class="tl-sub">Design, manufacturing or R&amp;D</div></li>
+        </ul>
+      </aside>
+    </div>
   </div>
+</section>
 
-  <hr class="divider">
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="section-label">Projects</div>
+    <h2 class="title">Selected work, with the problem, the approach and the results.</h2>
+    <div class="project-grid">
 
-  <div class="pubs-section">
-    <div class="section-label">Publications</div>
+      <a class="project-card" href="#project-cnf">
+        <div class="card-thumb"><img src="images/cnf-after.jpg" alt="Carbon nanofibers aligned along the electric field" loading="lazy"><span class="card-badge">2025 to now · 97.6% lower resistance</span></div>
+        <div class="card-body">
+          <div class="card-org">University of Georgia · AMAML Lab</div>
+          <div class="card-title">Electric-Field-Assisted Carbon Nanofiber Alignment</div>
+          <div class="card-desc">Developed an AC dielectrophoresis process to align CNFs in polymer composites, reducing electrical resistance by 97.6% in under one minute. Built a real-time computer vision pipeline to track and classify alignment state.</div>
+          <div class="card-tags"><span class="tag">Research</span><span class="tag">Dielectrophoresis</span><span class="tag">Computer Vision</span><span class="tag">Composites</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#project-am">
+        <div class="card-thumb"><img src="images/microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy" style="object-fit:contain;background:#222"><span class="card-badge">2025 to now · In progress</span></div>
+        <div class="card-body">
+          <div class="card-org">University of Georgia · AMAML Lab</div>
+          <div class="card-title">FDM Microfluidic Devices and 3D-Printable Dental Resins</div>
+          <div class="card-desc">Developing a repeatable FDM workflow for microfluidic channels on a Bambu Lab X1 Carbon, and characterizing 3D-printable dental resin composites across curing behavior and mechanical performance.</div>
+          <div class="card-tags"><span class="tag">Additive Manufacturing</span><span class="tag">FDM</span><span class="tag">Microfluidics</span><span class="tag">Characterization</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#project-te">
+        <div class="card-thumb"><img src="images/te-stress-strain.jpg" alt="True stress versus true strain curve" loading="lazy" style="object-fit:contain;background:#fff"><span class="card-badge">2025 · 25% faster analysis</span></div>
+        <div class="card-body">
+          <div class="card-org">TE Connectivity · Bangalore</div>
+          <div class="card-title">FEA-Driven Design Validation for OEM Connector Assemblies</div>
+          <div class="card-desc">Built parameterized ANSYS Workbench models to assess structural integrity, fatigue life and failure modes of connector assemblies under thermal and mechanical loading, cutting analysis cycle time by 25%.</div>
+          <div class="card-tags"><span class="tag">FEA / ANSYS</span><span class="tag">NPI</span><span class="tag">Structural Analysis</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#project-subros">
+        <div class="card-thumb"><img src="images/subros-assembly-floor.jpg" alt="Manufacturing floor at Subros" loading="lazy"><span class="card-badge">2023 · ~12% efficiency gain</span></div>
+        <div class="card-body">
+          <div class="card-org">Subros Limited · Noida</div>
+          <div class="card-title">Assembly Line Process Improvement for HVAC Compressors</div>
+          <div class="card-desc">Analyzed and restructured the compressor assembly sequence on a ~200 units/day line, achieving approximately 12% efficiency gain and 5% reduction in sub-assembly defect rate through lean process mapping and workstation redesign.</div>
+          <div class="card-tags"><span class="tag">Process Improvement</span><span class="tag">Lean Manufacturing</span><span class="tag">Automotive</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#project-robot">
+        <div class="card-thumb"><img src="images/robot-webots-ur5e.jpg" alt="Webots simulation of the waste sorting work cell" loading="lazy"><span class="card-badge">2024 · ~90% accuracy</span></div>
+        <div class="card-body">
+          <div class="card-org">Design Project · Jun to Nov 2024</div>
+          <div class="card-title">Robotic Waste Segregation System</div>
+          <div class="card-desc">Designed a pick-and-place automation system around the MG400 robot arm, from CAD and Webots simulation through system integration and testing, reaching 15 to 20 items per minute at about 90% detection accuracy.</div>
+          <div class="card-tags"><span class="tag">Machine Design</span><span class="tag">CAD</span><span class="tag">Robotics</span><span class="tag">Simulation</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="#project-design">
+        <div class="card-thumb"><img src="images/flange-gdt-drawing.jpg" alt="Flange drawing with GD&amp;T callouts" loading="lazy" style="object-fit:contain;background:#fffff8"><span class="card-badge">2023 to 2024 · DFM, DFA, GD&amp;T</span></div>
+        <div class="card-body">
+          <div class="card-org">Design Project · May 2023 to Apr 2024</div>
+          <div class="card-title">Product Teardown, DFM/DFA and GD&amp;T Analysis</div>
+          <div class="card-desc">Reverse-engineered consumer products to understand materials, manufacturing processes and assembly strategy, then applied GD&amp;T and tolerance stack-up analysis to improve fit and reduce assembly complexity.</div>
+          <div class="card-tags"><span class="tag">DFM / DFA</span><span class="tag">GD&amp;T</span><span class="tag">Tolerance Stack-Up</span></div>
+          <span class="card-link">View case study →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RESUME ═══════════════ -->
+<section id="resume" class="section">
+  <div class="wrap">
+    <div class="resume-top">
+      <div>
+        <div class="section-label">Resume</div>
+        <h2 class="title">Experience and education.</h2>
+      </div>
+      <a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download resume (PDF)</a>
+    </div>
+
+    <div class="sub-label">Experience</div>
+
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Oct 2025 to present</div><div class="job-loc">Athens, GA</div></div>
+      <div>
+        <div class="job-role">Graduate Research Assistant</div>
+        <div class="job-org">AMAML Lab, University of Georgia · Advisor: Prof. Kenan Song</div>
+        <ul>
+          <li>Built electric-field setups (parallel electrodes, function generator, microscopy, resistance measurement) to study CNF alignment kinetics.</li>
+          <li>Aligned CNFs in under a minute at 100 V/mm and 1 kHz, cutting resistance <strong>97.6%</strong> (1.1 MΩ to 26.5 kΩ); manuscript in preparation.</li>
+          <li>Developing an FDM microfluidic fabrication workflow (Bambu Lab X1 Carbon); tuning process parameters for repeatable channel geometry and dimensional accuracy.</li>
+          <li>Characterizing 3D-printable dental resin composites for curing behavior and mechanical performance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Jan to May 2025</div><div class="job-loc">Bangalore, India</div></div>
+      <div>
+        <div class="job-role">Project Intern, R&amp;D</div>
+        <div class="job-org">TE Connectivity</div>
+        <ul>
+          <li>Built parameterized ANSYS Workbench models for OEM connector assemblies, cutting analysis cycle time <strong>25%</strong> and supporting NPI documentation.</li>
+          <li>Ran FEA on connector components for structural integrity, fatigue life and failure modes under thermal and mechanical loading; validated results against hand calculations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Aug to Oct 2023</div><div class="job-loc">Noida, India</div></div>
+      <div>
+        <div class="job-role">Industrial Intern, HVAC Systems</div>
+        <div class="job-org">Subros Ltd.</div>
+        <ul>
+          <li>Raised manufacturing efficiency about <strong>12%</strong> on a ~200 units/day HVAC compressor line by fixing bottlenecks and implementing ECO process changes with supplier and assembly teams.</li>
+          <li>Cut sub-assembly defect rate about <strong>5%</strong> through inspection protocol reviews and assembly quality checks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-label">Education</div>
+
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Aug 2025 to present</div><div class="job-loc">Athens, GA</div></div>
+      <div>
+        <div class="job-role">M.S. Mechanical Engineering (Thesis Track)</div>
+        <div class="job-org">University of Georgia · Graduating May 2027</div>
+      </div>
+    </div>
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Sep 2021 to May 2025</div><div class="job-loc">Vellore, India</div></div>
+      <div>
+        <div class="job-role">B.Tech Mechanical Engineering</div>
+        <div class="job-org">Vellore Institute of Technology</div>
+      </div>
+    </div>
+
+    <div class="sub-label">Leadership, teaching and honors</div>
+
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Fall 2026</div><div class="job-loc">Athens, GA</div></div>
+      <div>
+        <div class="job-role">Student Grader</div>
+        <div class="job-org">MCHE 3920 Manufacturing Design Studio, University of Georgia</div>
+        <ul><li>Graded undergraduate design and manufacturing assignments against rubrics and gave written feedback.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Oct 2025 to present</div><div class="job-loc">Athens, GA</div></div>
+      <div>
+        <div class="job-role">Event Organizer</div>
+        <div class="job-org">Engineers Without Borders, UGA Chapter</div>
+        <ul><li>Coordinating community engineering projects with Auburn University in Hart County, Georgia; represented UGA at the EWB Southeast Regional Conference at NC State University.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="job-meta"><div class="job-date">Spring and Fall 2026</div><div class="job-loc">University of Georgia</div></div>
+      <div>
+        <div class="job-role">VIPR Scholarship</div>
+        <div class="job-org">Vertically Integrated Projects program</div>
+        <ul><li>Merit scholarship for research contributions in the AMAML Lab.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RESEARCH ═══════════════ -->
+<section id="research" class="section">
+  <div class="wrap">
+    <div class="section-label">Research</div>
+    <h2 class="title">Materials, manufacturing and measurement.</h2>
+
+    <div class="sub-label">Areas of interest</div>
+    <div class="chips">
+      <span class="chip">Composite materials</span>
+      <span class="chip">Dielectrophoresis</span>
+      <span class="chip">Additive manufacturing</span>
+      <span class="chip">Microfluidics</span>
+      <span class="chip">3D-printable dental resins</span>
+      <span class="chip">Experimental characterization</span>
+      <span class="chip">Computer vision for materials processing</span>
+    </div>
+    <p class="interest-text">My work sits where a material, a process and a measurement meet. I like experiments where the result can be turned into a number, so that a process can be tuned, repeated and trusted, whether that is CNF alignment in an electric field or channel geometry on a desktop FDM printer.</p>
+
+    <div class="sub-label">Publications</div>
     <div class="pub">
       <div class="pub-title">Inkjet-printed carbon nanofiber chemiresistor for room-temperature detection of agriculturally relevant volatile compounds</div>
       <div class="pub-authors">Ian Doran, Chao Sui, <strong>Romit Dhar</strong>, Xiao Sun, Arunachalam Ramanathan, Manlilang Luo, Zhengfu Huang, Taylor Theobald, Natalie Crutchfield, Hitesh Handa, Elizabeth J. Brisbois, Kenan Song</div>
       <div class="pub-venue"><em>Materials Advances</em>, Royal Society of Chemistry, October 2026 · <a href="https://doi.org/10.1039/d6ma01397j" target="_blank" rel="noopener">DOI: 10.1039/d6ma01397j ↗</a></div>
     </div>
-  </div>
-</div><!-- /home -->
 
-<!-- ═══════════════════════════════ CNF CASE STUDY ═══════════════════════════════ -->
-<div id="page-cnf" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+    <div class="sub-label">In preparation and in progress</div>
+    <div class="pub">
+      <div class="pub-title">Electric-field-assisted alignment of carbon nanofibers in polymer composites</div>
+      <div class="pub-venue">Manuscript in preparation · <a href="#project-cnf">Read the case study</a></div>
+    </div>
+    <div class="pub">
+      <div class="pub-title">FDM microfluidic devices and 3D-printable dental resin composites</div>
+      <div class="pub-venue">Ongoing projects, AMAML Lab · <a href="#project-am">Read the project overview</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills" class="section">
+  <div class="wrap">
+    <div class="section-label">Skills</div>
+    <h2 class="title">Tools and methods I use.</h2>
+    <div class="legend">
+      <span><i class="fill"></i>Proficient: used regularly across projects</span>
+      <span><i></i>Working knowledge: used on specific projects</span>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>CAD and mechanical design</h3>
+        <span class="skill pro">SolidWorks</span><span class="skill pro">GD&amp;T</span><span class="skill pro">DFM / DFA</span><span class="skill">Fusion 360</span><span class="skill">AutoCAD</span><span class="skill">Autodesk Inventor</span><span class="skill">Tolerance stack-up</span><span class="skill">Assembly design</span><span class="skill">BOM creation</span><span class="skill">Bambu Studio</span>
+      </div>
+      <div class="skill-group">
+        <h3>Modeling and simulation</h3>
+        <span class="skill pro">FEA</span><span class="skill pro">ANSYS Workbench</span><span class="skill">Webots</span><span class="skill">Parameterized models</span><span class="skill">Hand-calculation validation</span>
+      </div>
+      <div class="skill-group">
+        <h3>Programming and data</h3>
+        <span class="skill pro">Python (OpenCV, NumPy)</span><span class="skill pro">Experimental data analysis</span><span class="skill">MATLAB</span><span class="skill">C</span><span class="skill">MS Excel</span><span class="skill">Statistical analysis</span>
+      </div>
+      <div class="skill-group">
+        <h3>Manufacturing and lab</h3>
+        <span class="skill pro">FDM additive manufacturing</span><span class="skill pro">Microfluidic device fabrication</span><span class="skill">Optical and digital microscopy</span><span class="skill">Function generator</span><span class="skill">Electrical characterization</span><span class="skill">Probe and bath sonication</span><span class="skill">CNC machining</span>
+      </div>
+      <div class="skill-group">
+        <h3>Engineering practice</h3>
+        <span class="skill pro">Root cause analysis</span><span class="skill">Engineering change orders (ECO)</span><span class="skill">DFMEA</span><span class="skill">Lean process mapping</span><span class="skill">Experimental setup design</span><span class="skill">Engineering drawings</span><span class="skill">Technical writing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="section-label">Get in touch</div>
+    <h2 class="title">Let's talk about mechanical, design and manufacturing roles.</h2>
+    <div class="contact-grid">
+      <form class="contact" id="contact-form" autocomplete="on">
+        <div class="row2">
+          <div class="field"><label for="f-first">First name</label><input id="f-first" name="first" required></div>
+          <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last"></div>
+        </div>
+        <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" required></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div><button class="btn btn-primary" type="submit">Send message</button></div>
+        <p class="form-note">This opens a pre-filled email in your mail app. Nothing is stored on this site.</p>
+      </form>
+      <ul class="contact-list">
+        <li><div class="k">Location</div><span class="v">Athens, Georgia · open to relocation</span></li>
+        <li><div class="k">Email</div><a href="mailto:romit.dhar2003@gmail.com">romit.dhar2003@gmail.com</a></li>
+        <li><div class="k">LinkedIn</div><a href="https://www.linkedin.com/in/romit-dhar-1bb8a6315/" target="_blank" rel="noopener">linkedin.com/in/romit-dhar ↗</a></li>
+        <li><div class="k">CAD portfolio</div><a href="https://grabcad.com/romit.dhar-1" target="_blank" rel="noopener">GrabCAD ↗</a></li>
+        <li><div class="k">Resume</div><a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener">Download (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="titleblock" role="group" aria-label="Drawing title block">
+      <div><span class="tb-k">Drawn by</span><span class="tb-name">Romit Dhar</span></div>
+      <div><span class="tb-k">Title</span><span class="tb-v">Mechanical Engineering Portfolio</span></div>
+      <div><span class="tb-k">Sheet</span><span class="tb-v">01 of 01</span></div>
+      <div><span class="tb-k">Rev</span><span class="tb-v">A · 2026</span></div>
+      <div><span class="tb-k">Location</span><span class="tb-v">Athens, GA</span></div>
+      <div><span class="tb-k">Status</span><span class="tb-v">Open to relocation · Available June 2027</span></div>
+      <div><span class="tb-k">Units</span><span class="tb-v">mm</span></div>
+      <div><span class="tb-k">General tolerance</span><span class="tb-v">ISO 2768-m</span></div>
+    </div>
+    <div class="copyright">© 2026 Romit Dhar · Athens, Georgia</div>
+  </div>
+</footer>
+
+<!-- ═══════════════ CASE STUDY MODALS ═══════════════ -->
+<div class="modal" id="modal-cnf" role="dialog" aria-modal="true" aria-labelledby="modal-cnf-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">University of Georgia · AMAML Lab · Oct 2025 to Present</div>
-    <h1>Electric-Field-Assisted Carbon Nanofiber Alignment in Polymer Composites</h1>
+    <h1 id="modal-cnf-title">Electric-Field-Assisted Carbon Nanofiber Alignment in Polymer Composites</h1>
     <p class="lead">Using AC dielectrophoresis to controllably align CNFs during composite fabrication, and a computer vision system to track alignment state in real time.</p>
   </div>
   <!-- NOTE: this section describes unpublished work. Confirm with Prof. Song that the parameters
@@ -451,11 +739,11 @@
 
     <div class="img-row">
       <figure>
-        <img src="cnf-before.jpg" alt="Dispersed CNFs before field application" loading="lazy">
+        <img src="images/cnf-before.jpg" alt="Dispersed CNFs before field application" loading="lazy">
         <figcaption>Before: CNFs randomly dispersed between copper electrodes</figcaption>
       </figure>
       <figure>
-        <img src="cnf-after.jpg" alt="Aligned CNFs after field application" loading="lazy">
+        <img src="images/cnf-after.jpg" alt="Aligned CNFs after field application" loading="lazy">
         <figcaption>After: CNFs aligned parallel to field direction</figcaption>
       </figure>
     </div>
@@ -471,15 +759,15 @@
 
     <div class="img-row">
       <figure>
-        <img src="cnf-dispersed.png" alt="DISPERSED state computer vision output" loading="lazy">
+        <img src="images/cnf-dispersed.png" alt="DISPERSED state computer vision output" loading="lazy">
         <figcaption>DISPERSED state: continuity 0.30, angle 0.97</figcaption>
       </figure>
       <figure>
-        <img src="cnf-aligning.png" alt="ALIGNING state computer vision output" loading="lazy">
+        <img src="images/cnf-aligning.png" alt="ALIGNING state computer vision output" loading="lazy">
         <figcaption>ALIGNING state: continuity 0.71 at t = 46.7 s</figcaption>
       </figure>
       <figure>
-        <img src="cnf-aligned.png" alt="ALIGNED state computer vision output" loading="lazy">
+        <img src="images/cnf-aligned.png" alt="ALIGNED state computer vision output" loading="lazy">
         <figcaption>ALIGNED: alignment achieved at t = 31.9 s</figcaption>
       </figure>
     </div>
@@ -489,7 +777,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="cnf-chart.png" alt="Alignment time versus frequency at three field strengths" loading="lazy">
+        <img src="images/cnf-chart.png" alt="Alignment time versus frequency at three field strengths" loading="lazy">
         <figcaption>Alignment time vs. frequency at 50, 75, and 100 V/mm: optimum at 1 kHz, 100 V/mm</figcaption>
       </figure>
     </div>
@@ -510,16 +798,19 @@
     <p>The most useful thing this project taught me wasn't the DEP physics, which is well-established. It was that <strong>measurement is the bottleneck in most experimental work</strong>. Before the CV pipeline existed, "alignment" was a judgment call. After it, alignment was a number. That shift changed how we designed experiments, how we reported results, and how reproducible the process became.</p>
     <p>The frequency sweep also showed something non-obvious: the worst-performing condition (100 Hz, 100 V/mm) actually produced faster initial motion than the optimum, because electrophoretic drift moves fibers quickly, just not into aligned orientation. Learning to distinguish fast movement from useful movement shaped how I interpreted the data.</p>
 
-    <p class="status-note">This is ongoing, unpublished research. For my published work with the same lab, see the publication listed on the <a class="inline" href="#home" style="color:var(--accent)">work page</a>.</p>
+    <p class="status-note">This is ongoing, unpublished research. For my published work with the same lab, see the publication listed on the <a class="inline" href="#research" style="color:var(--accent)">Research section</a>.</p>
   </div>
-</div><!-- /cnf -->
 
-<!-- ═══════════════════════════════ ADDITIVE MANUFACTURING ═══════════════════════════════ -->
-<div id="page-am" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+  </div>
+</div>
+
+<div class="modal" id="modal-am" role="dialog" aria-modal="true" aria-labelledby="modal-am-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">University of Georgia · AMAML Lab · Oct 2025 to Present</div>
-    <h1>FDM Microfluidic Devices and 3D-Printable Dental Resin Composites</h1>
+    <h1 id="modal-am-title">FDM Microfluidic Devices and 3D-Printable Dental Resin Composites</h1>
     <p class="lead">Two additive manufacturing projects in progress: a repeatable FDM workflow for microfluidic channels, and characterization of 3D-printable dental resins.</p>
   </div>
   <!-- TODO: add photos of printed microfluidic parts / dental resin specimens and any non-confidential measurements. -->
@@ -532,7 +823,7 @@
     <h2>FDM Microfluidic Device Fabrication</h2>
     <div class="img-row">
       <figure style="max-width:260px;flex:0 1 260px">
-        <img src="microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy">
+        <img src="images/microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy">
         <figcaption>3D-printed microfluidic device with a serpentine channel</figcaption>
       </figure>
     </div>
@@ -552,14 +843,17 @@
 
     <p class="status-note">Both projects are ongoing and results are not yet public. I am happy to discuss methods and progress in conversation.</p>
   </div>
-</div><!-- /am -->
 
-<!-- ═══════════════════════════════ TE CONNECTIVITY ═══════════════════════════════ -->
-<div id="page-te" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+  </div>
+</div>
+
+<div class="modal" id="modal-te" role="dialog" aria-modal="true" aria-labelledby="modal-te-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">TE Connectivity · Bangalore · Jan 2025 to May 2025</div>
-    <h1>FEA-Driven Design Validation for OEM Electrical Connector Assemblies</h1>
+    <h1 id="modal-te-title">FEA-Driven Design Validation for OEM Electrical Connector Assemblies</h1>
     <p class="lead">Applying finite element analysis to validate connector designs under mechanical and thermal loading during new product introduction, reducing design iteration cycles.</p>
   </div>
   <!-- NOTE: the stress-strain image has no TE logo or confidentiality notice; still confirm it is OK to show. Do NOT publish TE internal slides (they are marked Confidential & Proprietary). Use only your own non-confidential screenshots or numbers.
@@ -589,7 +883,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="te-stress-strain.jpg" alt="True stress versus true strain curve, stress in MPa" loading="lazy">
+        <img src="images/te-stress-strain.jpg" alt="True stress versus true strain curve, stress in MPa" loading="lazy">
         <figcaption>True stress vs. true strain curve (stress in MPa)</figcaption>
       </figure>
     </div>
@@ -602,14 +896,17 @@
     <h2>What I Learned</h2>
     <p>The biggest constraint wasn't the simulation itself, it was model fidelity. Contact interfaces between connector pins and housing are difficult to model accurately without careful mesh refinement and contact settings, and over-constraining the model produced misleadingly optimistic results. Getting comfortable with mesh convergence studies and sensitivity checks was the skill that made the simulation outputs credible rather than just impressive-looking.</p>
   </div>
-</div><!-- /te -->
 
-<!-- ═══════════════════════════════ SUBROS ═══════════════════════════════ -->
-<div id="page-subros" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+  </div>
+</div>
+
+<div class="modal" id="modal-subros" role="dialog" aria-modal="true" aria-labelledby="modal-subros-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">Subros Limited · Noida · Aug 2023 to Oct 2023</div>
-    <h1>Assembly Line Process Improvement for Automotive HVAC Compressors</h1>
+    <h1 id="modal-subros-title">Assembly Line Process Improvement for Automotive HVAC Compressors</h1>
     <p class="lead">Analyzing and restructuring the compressor assembly sequence to reduce cycle time, improve throughput, and lower defect rate using lean manufacturing methods.</p>
   </div>
   <div class="case-meta">
@@ -627,7 +924,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="subros-assembly-floor.jpg" alt="Manufacturing floor at Subros, Noida" loading="lazy">
+        <img src="images/subros-assembly-floor.jpg" alt="Manufacturing floor at Subros, Noida" loading="lazy">
         <figcaption>Manufacturing floor at Subros, Noida</figcaption>
       </figure>
     </div>
@@ -651,14 +948,17 @@
     <h2>What I Learned</h2>
     <p>Process improvement work lives or dies on how well you observe before you recommend. The most impactful change, moving the leak test earlier, came from watching what happened downstream of a failed test, not from the process documentation. The documentation said the line ran at a certain cycle time. The floor showed something different. That gap between documented process and actual process is where most improvement opportunities hide.</p>
   </div>
-</div><!-- /subros -->
 
-<!-- ═══════════════════════════════ ROBOT ═══════════════════════════════ -->
-<div id="page-robot" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+  </div>
+</div>
+
+<div class="modal" id="modal-robot" role="dialog" aria-modal="true" aria-labelledby="modal-robot-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">Design Project · Jun 2024 to Nov 2024</div>
-    <h1>Robotic Waste Segregation System with the MG400 Arm</h1>
+    <h1 id="modal-robot-title">Robotic Waste Segregation System with the MG400 Arm</h1>
     <p class="lead">A pick-and-place automation system designed end to end: CAD models, Webots simulation, system integration and testing.</p>
   </div>
   <!-- TODO: add CAD renders, the Webots simulation screenshot and a photo or video of the working setup. -->
@@ -674,7 +974,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="robot-webots-ur5e.jpg" alt="Webots simulation of the sorting work cell with two UR5e arms, conveyor, crates and pallet" loading="lazy">
+        <img src="images/robot-webots-ur5e.jpg" alt="Webots simulation of the sorting work cell with two UR5e arms, conveyor, crates and pallet" loading="lazy">
         <figcaption>Webots simulation of the sorting work cell: UR5e arms, conveyor, crates and pallet</figcaption>
       </figure>
     </div>
@@ -692,14 +992,17 @@
       <div class="result-card"><div class="result-num">~90%</div><div class="result-label">item detection accuracy</div></div>
     </div>
   </div>
-</div><!-- /robot -->
 
-<!-- ═══════════════════════════════ DESIGN ANALYSIS ═══════════════════════════════ -->
-<div id="page-design" class="page">
-  <div class="case-back"><a class="back-btn" href="#home">← Back to work</a></div>
-  <div class="case-header">
+  </div>
+</div>
+
+<div class="modal" id="modal-design" role="dialog" aria-modal="true" aria-labelledby="modal-design-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" data-close aria-label="Close case study">✕</button>
+<div class="case-header">
     <div class="case-org">Design Project · May 2023 to Apr 2024</div>
-    <h1>Product Teardown, DFM/DFA and GD&amp;T Analysis</h1>
+    <h1 id="modal-design-title">Product Teardown, DFM/DFA and GD&amp;T Analysis</h1>
     <p class="lead">Reverse-engineering consumer products to understand how they are made, then improving fit and assembly with GD&amp;T and tolerance stack-up analysis.</p>
   </div>
   <!-- TODO: add teardown photos, a dimensioned drawing with GD&T callouts and a stack-up calculation screenshot. -->
@@ -717,7 +1020,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="flange-gdt-drawing.jpg" alt="Dimensioned flange drawing with GD&amp;T callouts and a section view" loading="lazy">
+        <img src="images/flange-gdt-drawing.jpg" alt="Dimensioned flange drawing with GD&amp;T callouts and a section view" loading="lazy">
         <figcaption>Flange drawing in SolidWorks: datum scheme (A, B, C) with position, runout, parallelism, perpendicularity and flatness controls, plus a section view</figcaption>
       </figure>
     </div>
@@ -729,85 +1032,91 @@
       <li>Engineering drawings, GD&amp;T and tolerance analysis in SolidWorks</li>
     </ul>
   </div>
-</div><!-- /design -->
 
-<!-- ═══════════════════════════════ ABOUT PAGE ═══════════════════════════════ -->
-<div id="page-about" class="page">
-  <div class="about-wrap">
-    <div class="about-head">
-      <h1>About</h1>
-      <img class="about-photo" src="romit-dhar.jpg" alt="Portrait of Romit Dhar">
-    </div>
-    <p>I'm Romit Dhar, a mechanical engineering M.S. candidate (thesis track) at the University of Georgia working in the <strong>AMAML Lab</strong> under Professor Kenan Song. My research focuses on electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing, and I'm a co-author on a <a class="inline" href="https://doi.org/10.1039/d6ma01397j" target="_blank" rel="noopener">published paper</a> on inkjet-printed carbon nanofiber sensors in <em>Materials Advances</em>.</p>
-    <p>Before graduate school I studied mechanical engineering at VIT (Vellore Institute of Technology) and did internships at TE Connectivity in Bangalore, where I worked on FEA for electrical connector assemblies, and at Subros in Noida, where I worked on assembly line process improvement for automotive HVAC compressors.</p>
-    <p>I'm interested in roles at the intersection of design, manufacturing process development, materials and simulation. I graduate in May 2027 and am available to start full time in June 2027. I'm open to relocation.</p>
-
-    <h2>Beyond the Lab</h2>
-    <p>I'm an event organizer with the UGA chapter of Engineers Without Borders, coordinating community engineering projects with Auburn University in Hart County, Georgia, and I represented UGA at the EWB Southeast Regional Conference at NC State University.</p>
-
-    <h2>Research Interests</h2>
-    <p>Composite materials, dielectrophoresis, additive manufacturing, microfluidics, experimental characterization, computer vision for materials processing.</p>
-
-    <h2>Tools and Methods</h2>
-    <ul>
-      <li><strong>CAD and design:</strong> SolidWorks, Fusion 360, AutoCAD, Autodesk Inventor, GD&amp;T, tolerance stack-up, DFM / DFA</li>
-      <li><strong>Simulation and analysis:</strong> ANSYS Workbench (FEA), MATLAB, Python (OpenCV, NumPy), statistical and experimental data analysis</li>
-      <li><strong>Manufacturing and lab:</strong> FDM additive manufacturing (Bambu Lab X1 Carbon), microfluidic device fabrication, optical and digital microscopy, impedance and electrical characterization, lean manufacturing methods</li>
-    </ul>
-
-    <div style="margin-top:2.5rem; display:flex; gap:.75rem; flex-wrap:wrap;">
-      <a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download resume (PDF)</a>
-      <a href="mailto:romit.dhar2003@gmail.com" class="btn btn-outline">Email me</a>
-      <a href="https://www.linkedin.com/in/romit-dhar-1bb8a6315/" target="_blank" rel="noopener" class="btn btn-outline">Connect on LinkedIn ↗</a>
-    </div>
   </div>
-</div><!-- /about -->
+</div>
 
-</main>
-
-<footer>
-  <div class="footer-in">
-    <div>
-      <h2>Let's talk</h2>
-      <p>I'm looking for mechanical, design and manufacturing engineering roles starting June 2027.</p>
-    </div>
-    <ul class="footer-links">
-      <li><a href="mailto:romit.dhar2003@gmail.com">romit.dhar2003@gmail.com</a></li>
-      <li><a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-      <li><a href="https://www.linkedin.com/in/romit-dhar-1bb8a6315/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-      <li><a href="https://grabcad.com/romit.dhar-1" target="_blank" rel="noopener">GrabCAD ↗</a></li>
-    </ul>
-  </div>
-  <div class="copyright">© 2026 Romit Dhar · Athens, Georgia</div>
-</footer>
 
 <script>
 (function () {
+  var navLinks = document.getElementById('nav-links');
+  var menuBtn = document.getElementById('menu-btn');
+  menuBtn.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function () { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); });
+
+  /* ---- case study modals ---- */
   var titles = {
-    home: 'Romit Dhar | Mechanical Engineer Portfolio',
-    about: 'About | Romit Dhar',
-    cnf: 'CNF Alignment | Romit Dhar',
-    am: 'FDM Microfluidics and Dental Resins | Romit Dhar',
-    te: 'FEA at TE Connectivity | Romit Dhar',
-    subros: 'Process Improvement at Subros | Romit Dhar',
-    robot: 'Robotic Waste Segregation | Romit Dhar',
-    design: 'Teardown, DFM and GD&T | Romit Dhar'
+    cnf: 'CNF Alignment', am: 'FDM Microfluidics and Dental Resins', te: 'FEA at TE Connectivity',
+    subros: 'Process Improvement at Subros', robot: 'Robotic Waste Segregation', design: 'Teardown, DFM and GD&T'
   };
-  function route() {
-    var id = (location.hash || '').replace('#', '') || 'home';
-    var el = document.getElementById('page-' + id);
-    if (!el) { id = 'home'; el = document.getElementById('page-home'); }
-    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
-    document.querySelectorAll('.nav-links a').forEach(function (a) { a.classList.remove('active'); });
-    el.classList.add('active');
-    var navId = id === 'about' ? 'nav-about' : (id === 'home' ? 'nav-home' : 'nav-home');
-    var nav = document.getElementById(navId);
-    if (nav) nav.classList.add('active');
-    document.title = titles[id] || titles.home;
-    window.scrollTo(0, 0);
+  var baseTitle = document.title;
+  var current = null, lastFocus = null;
+
+  function closeModal() {
+    if (!current) return;
+    current.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    current = null;
+    document.title = baseTitle;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
+  function openModal(id) {
+    var el = document.getElementById('modal-' + id);
+    if (!el) return false;
+    if (current === el) return true;
+    closeModal();
+    lastFocus = document.activeElement;
+    el.classList.add('open');
+    document.body.classList.add('modal-open');
+    el.scrollTop = 0;
+    current = el;
+    document.title = (titles[id] || 'Case study') + ' | Romit Dhar';
+    var card = el.querySelector('.modal-card');
+    if (card) card.focus();
+    return true;
+  }
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    if (h.indexOf('project-') === 0) {
+      if (!openModal(h.slice(8))) closeModal();
+    } else {
+      closeModal();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-close]');
+    if (t) { e.preventDefault(); location.hash = '#projects'; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && current) { location.hash = '#projects'; }
+  });
   window.addEventListener('hashchange', route);
   route();
+
+  /* ---- active nav link on scroll ---- */
+  var secs = ['home', 'summary', 'projects', 'resume', 'research', 'skills', 'contact']
+    .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('data-sec')] = a; });
+  function spy() {
+    var y = window.scrollY + 120, cur = 'home';
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  /* ---- contact form -> mailto ---- */
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var name = (f.first.value + ' ' + f.last.value).trim();
+    var body = f.message.value + '\n\n' + (name ? 'From: ' + name : '');
+    window.location.href = 'mailto:romit.dhar2003@gmail.com?subject=' + encodeURIComponent(f.subject.value) + '&body=' + encodeURIComponent(body);
+  });
 })();
 </script>
 </body>
