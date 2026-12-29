@@ -115,6 +115,17 @@
     background: var(--bg1); color: var(--text); border: 1px solid var(--border);
   }
   .hero .chips { margin-top: 2.75rem; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 3rem; align-items: center; }
+  .hero-panel { background: var(--bg1); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem .6rem; }
+  .panel-label { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); margin-bottom: .4rem; }
+  .stat { display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .panel-label + .stat { border-top: none; }
+  .stat-num { font-family: var(--serif); font-size: 2.1rem; line-height: 1; color: var(--accent); min-width: 5.2rem; }
+  .stat-txt { font-size: .9rem; line-height: 1.35; color: var(--text2); }
+  .stat-txt small { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-top: .2rem; }
+  .stat:hover .stat-num { color: #fff; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
 
   /* SUMMARY */
   .summary-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: start; }
@@ -336,14 +347,25 @@
 <!-- ═══════════════ HOME / HERO ═══════════════ -->
 <section id="home" class="hero">
   <div class="wrap">
+    <div class="hero-grid">
+    <div class="hero-main">
     <div class="eyebrow">Mechanical Engineer · FEA · Additive Manufacturing · Precision Design</div>
     <h1>Romit Dhar</h1>
-    <p class="tagline">I take designs from CAD and hand calculations through simulation, build and test. M.S. candidate at the University of Georgia, working on electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing.</p>
+    <p class="tagline">I take a design from the first sketch to a tested part: hand calculations, CAD, simulation, then something I can build and measure. Now at UGA, getting nanofibers to line up in an electric field and 3D printing microfluidic channels.</p>
     <div class="avail">Graduating May 2027 · Available from June 2027 · Open to relocation</div>
     <div class="hero-links">
       <a href="#projects" class="btn btn-primary">View projects →</a>
       <a href="#contact" class="btn btn-outline">Get in touch</a>
       <a href="Romit_Dhar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume (PDF)</a>
+    </div>
+    </div>
+    <aside class="hero-panel" aria-label="Selected results">
+      <div class="panel-label">Selected results</div>
+      <a class="stat" href="#project-cnf"><span class="stat-num">~97%</span><span class="stat-txt">lower electrical resistance after CNF alignment<small>AMAML Lab, UGA</small></span></a>
+      <a class="stat" href="#project-te"><span class="stat-num">25%</span><span class="stat-txt">shorter FEA analysis cycle<small>TE Connectivity</small></span></a>
+      <a class="stat" href="#project-subros"><span class="stat-num">~12%</span><span class="stat-txt">assembly line efficiency gain<small>Subros</small></span></a>
+      <a class="stat" href="#research"><span class="stat-num">1</span><span class="stat-txt">co-authored paper in Materials Advances<small>Inkjet-printed CNF sensors</small></span></a>
+    </aside>
     </div>
     <div class="chips" aria-label="Core tools">
       <span class="chip">SolidWorks</span>
@@ -366,7 +388,7 @@
     <div class="summary-grid">
       <div class="summary-text">
         <div class="summary-head">
-          <img class="portrait" src="romit-dhar.jpg" alt="Portrait of Romit Dhar">
+          <img class="portrait" src="images/romit-dhar.jpg" alt="Portrait of Romit Dhar">
           <p style="margin:0">I'm Romit Dhar, a mechanical engineering M.S. candidate (thesis track) at the University of Georgia, working in the <strong>AMAML Lab</strong> under Professor Kenan Song.</p>
         </div>
         <p>My research focuses on electric-field-assisted nanoparticle alignment and microfluidic additive manufacturing, and I'm a co-author on a <a href="https://doi.org/10.1039/d6ma01397j" target="_blank" rel="noopener">published paper</a> on inkjet-printed carbon nanofiber sensors in <em>Materials Advances</em>.</p>
@@ -418,7 +440,7 @@
     <div class="project-grid">
 
       <a class="project-card" href="#project-cnf">
-        <div class="card-thumb"><img src="cnf-fig6-card.jpg" alt="Optical images between two copper electrodes: random CNFs at about 1.1 MOhm and aligned CNFs at about 35.6 kOhm" loading="lazy"><span class="card-badge">2025 to now · ~97% lower resistance</span></div>
+        <div class="card-thumb"><img src="images/cnf-fig6-card.jpg" alt="Optical images between two copper electrodes: random CNFs at about 1.1 MOhm and aligned CNFs at about 35.6 kOhm" loading="lazy"><span class="card-badge">2025 to now · ~97% lower resistance</span></div>
         <div class="card-body">
           <div class="card-org">University of Georgia · AMAML Lab</div>
           <div class="card-title">Electric-Field-Assisted Carbon Nanofiber Alignment</div>
@@ -429,7 +451,7 @@
       </a>
 
       <a class="project-card" href="#project-am">
-        <div class="card-thumb"><img src="microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy" style="object-fit:contain;background:#222"><span class="card-badge">2025 to now · In progress</span></div>
+        <div class="card-thumb"><img src="images/microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy" style="object-fit:contain;background:#222"><span class="card-badge">2025 to now · In progress</span></div>
         <div class="card-body">
           <div class="card-org">University of Georgia · AMAML Lab</div>
           <div class="card-title">FDM Microfluidic Devices and 3D-Printable Dental Resins</div>
@@ -440,7 +462,7 @@
       </a>
 
       <a class="project-card" href="#project-te">
-        <div class="card-thumb"><img src="te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy"><span class="card-badge">2025 · 25% faster analysis</span></div>
+        <div class="card-thumb"><img src="images/te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy"><span class="card-badge">2025 · 25% faster analysis</span></div>
         <div class="card-body">
           <div class="card-org">TE Connectivity · Bangalore</div>
           <div class="card-title">FEA-Driven Design Validation for OEM Connector Assemblies</div>
@@ -451,7 +473,7 @@
       </a>
 
       <a class="project-card" href="#project-subros">
-        <div class="card-thumb"><img src="subros-assembly-floor.jpg" alt="Manufacturing floor at Subros" loading="lazy"><span class="card-badge">2023 · ~12% efficiency gain</span></div>
+        <div class="card-thumb"><img src="images/subros-assembly-floor.jpg" alt="Manufacturing floor at Subros" loading="lazy"><span class="card-badge">2023 · ~12% efficiency gain</span></div>
         <div class="card-body">
           <div class="card-org">Subros Limited · Noida</div>
           <div class="card-title">Assembly Line Process Improvement for HVAC Compressors</div>
@@ -462,7 +484,7 @@
       </a>
 
       <a class="project-card" href="#project-robot">
-        <div class="card-thumb"><img src="dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy" style="object-position:50% 8%"><span class="card-badge">2024 · ~90% accuracy</span></div>
+        <div class="card-thumb"><img src="images/dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy" style="object-position:50% 8%"><span class="card-badge">2024 · ~90% accuracy</span></div>
         <div class="card-body">
           <div class="card-org">Design Project · Jun to Nov 2024</div>
           <div class="card-title">Robotic Waste Segregation System</div>
@@ -473,7 +495,7 @@
       </a>
 
       <a class="project-card" href="#project-design">
-        <div class="card-thumb"><img src="flange-gdt-drawing.jpg" alt="Flange drawing with GD&amp;T callouts" loading="lazy" style="object-fit:contain;background:#fffff8"><span class="card-badge">2023 to 2024 · DFM, DFA, GD&amp;T</span></div>
+        <div class="card-thumb"><img src="images/flange-gdt-drawing.jpg" alt="Flange drawing with GD&amp;T callouts" loading="lazy" style="object-fit:contain;background:#fffff8"><span class="card-badge">2023 to 2024 · DFM, DFA, GD&amp;T</span></div>
         <div class="card-body">
           <div class="card-org">Design Project · May 2023 to Apr 2024</div>
           <div class="card-title">Product Teardown, DFM/DFA and GD&amp;T Analysis</div>
@@ -739,7 +761,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="cnf-fig6-full.jpg" alt="Optical images between copper electrodes: random CNF distribution at about 1.1 MOhm and aligned CNF distribution at about 35.6 kOhm" loading="lazy">
+        <img src="images/cnf-fig6-full.jpg" alt="Optical images between copper electrodes: random CNF distribution at about 1.1 MOhm and aligned CNF distribution at about 35.6 kOhm" loading="lazy">
         <figcaption>Optical images of CNFs between parallel electrodes without field (about 1.1 MΩ) and with field applied (about 35.6 kΩ). Scale bar 500 µm.</figcaption>
       </figure>
     </div>
@@ -755,15 +777,15 @@
 
     <div class="img-row">
       <figure>
-        <img src="cnf-dispersed.png" alt="DISPERSED state computer vision output" loading="lazy">
+        <img src="images/cnf-dispersed.png" alt="DISPERSED state computer vision output" loading="lazy">
         <figcaption>DISPERSED state: continuity 0.30, angle 0.97</figcaption>
       </figure>
       <figure>
-        <img src="cnf-aligning.png" alt="ALIGNING state computer vision output" loading="lazy">
+        <img src="images/cnf-aligning.png" alt="ALIGNING state computer vision output" loading="lazy">
         <figcaption>ALIGNING state: continuity 0.71 at t = 46.7 s</figcaption>
       </figure>
       <figure>
-        <img src="cnf-aligned.png" alt="ALIGNED state computer vision output" loading="lazy">
+        <img src="images/cnf-aligned.png" alt="ALIGNED state computer vision output" loading="lazy">
         <figcaption>ALIGNED: alignment achieved at t = 31.9 s</figcaption>
       </figure>
     </div>
@@ -773,7 +795,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="cnf-chart.png" alt="Alignment time versus frequency at three field strengths" loading="lazy">
+        <img src="images/cnf-chart.png" alt="Alignment time versus frequency at three field strengths" loading="lazy">
         <figcaption>Alignment time vs. frequency at 50, 75, and 100 V/mm: optimum at 1 kHz, 100 V/mm</figcaption>
       </figure>
     </div>
@@ -819,7 +841,7 @@
     <h2>FDM Microfluidic Device Fabrication</h2>
     <div class="img-row">
       <figure style="max-width:260px;flex:0 1 260px">
-        <img src="microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy">
+        <img src="images/microfluidic-chip.png" alt="3D-printed microfluidic device with a serpentine channel" loading="lazy">
         <figcaption>3D-printed microfluidic device with a serpentine channel</figcaption>
       </figure>
     </div>
@@ -879,7 +901,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy">
+        <img src="images/te-workflow.jpg" alt="FEA validation workflow: parameterized model, load cases, results, validation, with a CAD revision loop" loading="lazy">
         <figcaption>FEA validation workflow (original diagram, no TE data or geometry)</figcaption>
       </figure>
     </div>
@@ -920,7 +942,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="subros-assembly-floor.jpg" alt="Manufacturing floor at Subros, Noida" loading="lazy">
+        <img src="images/subros-assembly-floor.jpg" alt="Manufacturing floor at Subros, Noida" loading="lazy">
         <figcaption>Manufacturing floor at Subros, Noida</figcaption>
       </figure>
     </div>
@@ -970,11 +992,11 @@
 
     <div class="img-full">
       <figure>
-        <img src="dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy">
+        <img src="images/dobot-robot-arm.jpg" alt="Dobot desktop robot arm on a mounting plate" loading="lazy">
         <figcaption>Dobot desktop robot arm (representative product photo)</figcaption>
       </figure>
       <figure>
-        <img src="robot-webots-ur5e.jpg" alt="Webots simulation of the sorting work cell with two UR5e arms, conveyor, crates and pallet" loading="lazy">
+        <img src="images/robot-webots-ur5e.jpg" alt="Webots simulation of the sorting work cell with two UR5e arms, conveyor, crates and pallet" loading="lazy">
         <figcaption>Webots simulation of the sorting work cell: UR5e arms, conveyor, crates and pallet</figcaption>
       </figure>
     </div>
@@ -1020,7 +1042,7 @@
 
     <div class="img-full">
       <figure>
-        <img src="flange-gdt-drawing.jpg" alt="Dimensioned flange drawing with GD&amp;T callouts and a section view" loading="lazy">
+        <img src="images/flange-gdt-drawing.jpg" alt="Dimensioned flange drawing with GD&amp;T callouts and a section view" loading="lazy">
         <figcaption>Flange drawing in SolidWorks: datum scheme (A, B, C) with position, runout, parallelism, perpendicularity and flatness controls, plus a section view</figcaption>
       </figure>
     </div>
@@ -1116,6 +1138,20 @@
     var name = (f.first.value + ' ' + f.last.value).trim();
     var body = f.message.value + '\n\n' + (name ? 'From: ' + name : '');
     window.location.href = 'mailto:romit.dhar2003@gmail.com?subject=' + encodeURIComponent(f.subject.value) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+<script>
+/* Image path fallback: tries images/NAME first, then NAME at the site root, or the reverse. */
+(function(){
+  function swap(img){
+    if(img.dataset.retried) return; img.dataset.retried='1';
+    var s=img.getAttribute('src')||'';
+    img.src = s.indexOf('images/')===0 ? s.slice(7) : 'images/'+s;
+  }
+  document.querySelectorAll('img').forEach(function(img){
+    img.addEventListener('error',function(){swap(img);});
+    if(img.complete && img.naturalWidth===0) swap(img);
   });
 })();
 </script>
